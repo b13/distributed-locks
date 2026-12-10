@@ -74,7 +74,7 @@ strategy (i.e. in your staging machine), you can set this in `config/system/addi
 
 Should be switched to `symfony/lock` to allow distributed redis services and other lockers.
 
-## Credits & Background 
+## Background
 
 Inspiration was taken from the now unmaintained extension "redis_lock_strategy" which we used several times, however
 with some drawbacks:
@@ -85,6 +85,12 @@ with some drawbacks:
 
 Thanks to Alexander Miehe for the initial extension and the conceptual work.
 
-## Sharing our expertise
+## Credits
 
-[Find more TYPO3 extensions we have developed](https://b13.com/useful-typo3-extensions-from-b13-to-you) that help us deliver value in client projects. As part of the way we work, we focus on testing and best practices to ensure long-term performance, reliability, and results in all our code.
+Distributed Locks was created by Benni Mack and is maintained by
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=distributed-locks), Stuttgart, Germany.
+
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=distributed-locks)
+that help us deliver value in client projects. As part of our work, we focus on
+testing and best practices to ensure long-term performance, reliability, and
+results in all our code.
