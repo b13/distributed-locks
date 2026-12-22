@@ -406,7 +406,10 @@ class RedisLockingStrategy implements LockingStrategyInterface, LoggerAwareInter
      */
     private function createFallbackStrategy(): ?LockingStrategyInterface
     {
-        $className = $this->configuration['fallbackStrategy'] ?? FileLockStrategy::class;
+        // NULL is a valid value (no locking at all), so "??" can not be used for the default here
+        $className = array_key_exists('fallbackStrategy', $this->configuration)
+            ? $this->configuration['fallbackStrategy']
+            : FileLockStrategy::class;
         if (empty($className)) {
             return null;
         }
