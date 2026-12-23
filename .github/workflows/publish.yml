@@ -61,6 +61,16 @@ jobs:
           jq --indent 4 '(.support.docs // empty) |= if startswith("https://b13.com/") then sub("utm_source=packagist"; "utm_source=ter") else . end' "$composer" > "${RUNNER_TEMP}/composer.json"
           mv "${RUNNER_TEMP}/composer.json" "$composer"
 
+      # TER rejects TYPO3 versions it does not support yet.
+      # Only changes the copy that is uploaded, not the file in the repository.
+      - name: Leave TYPO3 v15 out of the uploaded constraints
+        run: |
+          jq --indent 4 '.require |= with_entries(if (.key | startswith("typo3/")) then .value |= gsub("\\s*\\|\\|?\\s*\\^15[^|]*"; "") else . end)' composer.json > "${RUNNER_TEMP}/composer.json"
+          mv "${RUNNER_TEMP}/composer.json" composer.json
+          if [[ -f ext_emconf.php ]]; then
+            sed -i -E "s/('typo3' *=> *'[^']*-)15\.[0-9.]+/\114.99.99/" ext_emconf.php
+          fi
+
       - name: Publish to TER
         env:
           VERSION: ${{ steps.release.outputs.version }}
