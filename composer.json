@@ -4,7 +4,7 @@
   "type": "typo3-cms-extension",
   "keywords": ["TYPO3 CMS", "Redis", "Locking", "NFS"],
   "license": "GPL-2.0-or-later",
-  "homepage": "https://b13.com/typo3-extensions?utm_source=packagist&utm_medium=referral&utm_campaign=distributed-locks",
+  "homepage": "https://b13.com/typo3-extensions/distributed-locks?utm_source=packagist&utm_medium=referral&utm_campaign=distributed-locks",
   "support": {
     "docs": "https://b13.com/typo3-extensions/distributed-locks/documentation?utm_source=packagist&utm_medium=referral&utm_campaign=distributed-locks",
     "issues": "https://github.com/b13/distributed-locks/issues",
@@ -21,7 +21,7 @@
   "extra": {
     "typo3/cms": {
       "extension-key": "distributed_locks",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "Package": {
         "providesPackages": {}
       }
